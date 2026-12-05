@@ -242,8 +242,9 @@
     [paper, layer, scan, checklist, skip_button].forEach(function (node) { if (node) node.classList.add('is-out'); });
 
     try { sessionStorage.setItem('intro_seen', '1'); } catch (e) { /* private mode: fine */ }
-    if (reason !== 'error' && window.track) {
-      window.track(reason === 'skipped' ? 'intro_skipped' : 'intro_completed');
+    if (reason === 'skipped' && window.track) window.track('intro_skipped');
+    if (reason === 'error' && window.posthogLog) {
+      window.posthogLog('warn', 'intro fallback displayed', { fallback_reason: 'intro_error' });
     }
 
     setTimeout(cleanup, 450);

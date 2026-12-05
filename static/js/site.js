@@ -2,18 +2,23 @@
 
 (function () {
   // ---------- analytics ----------
-  // track() sends an event to posthog when it's set up (see content/site.yaml).
-  // without a posthog key, window.posthog doesn't exist and track() does nothing.
+  // track() sends an event to PostHog when the shared browser client is configured.
+  // Without a client, track() does nothing.
   window.track = function (event, props) {
     if (window.posthog && typeof window.posthog.capture === 'function') {
       window.posthog.capture(event, props || {});
     }
   };
 
-  // standalone case study pages carry data-project on <body>: count one open per visit
-  // (case studies opened in the home page's panel are counted by panel.js)
-  const project = document.body.dataset.project;
-  if (project) window.track('case_study_opened', { project: project, via: 'page' });
+  // posthogLog() only exports the structured lines this site deliberately adds.
+  // It does not forward existing browser console output.
+  window.posthogLog = function (level, message, attributes) {
+    const logger = window.posthog && window.posthog.logger;
+    if (logger && typeof logger[level] === 'function') {
+      logger[level](message, attributes || {});
+    }
+  };
+
 
   // one click listener for the whole page (event delegation)
   document.addEventListener('click', function (e) {
@@ -31,8 +36,13 @@
       }
     } else if (link.hasAttribute('data-resume')) {
       window.track('resume_downloaded', { location: link.dataset.resume });
+    } else if (link.protocol === 'mailto:') {
+      window.track('contact_email_clicked', { location: link.dataset.contactLocation });
     } else if (link.host && link.host !== location.host) {
-      window.track('outbound_click', { url: link.href, label: link.dataset.label || link.textContent.trim() });
+      window.track('outbound_click', {
+        destination_domain: link.hostname,
+        link_label: link.dataset.label || 'unlabeled',
+      });
     }
   });
 

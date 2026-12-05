@@ -21,6 +21,7 @@ import base64
 import functools
 import hashlib
 import http.server
+import os
 import shutil
 import sys
 from datetime import date
@@ -29,8 +30,10 @@ from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context, select_autoescape
 from markupsafe import Markup, escape
+from dotenv import load_dotenv
 
 root = Path(__file__).resolve().parent
+load_dotenv(root / ".env")
 content_dir = root / "content"
 templates_dir = root / "templates"
 static_dir = root / "static"
@@ -125,9 +128,26 @@ def render(env, template_name, out_path, **context):
     print(f"  wrote  {out_path}")
 
 
+def configure_posthog(site):
+    """Expose build-time PostHog configuration to the shared HTML template."""
+    analytics = site.setdefault("analytics", {})
+    analytics["posthog_project_token"] = (os.getenv("POSTHOG_PROJECT_TOKEN") or "").strip()
+    analytics["posthog_host"] = (os.getenv("POSTHOG_HOST") or "").strip()
+
+    if os.getenv("ENV", os.getenv("PYTHON_ENV", "development")).lower() != "production":
+        for variable in ("POSTHOG_PROJECT_TOKEN", "POSTHOG_HOST"):
+            if not os.getenv(variable, "").strip():
+                print(
+                    f"{variable} variable required by PostHog is missing or un-configured, "
+                    f"this causes events to be silently missed. This error stops appearing once {variable} is configured",
+                    file=sys.stderr,
+                )
+
+
 def build():
     print("building site")
     site = read_yaml(content_dir / "site.yaml")
+    configure_posthog(site)
     projects = load_projects()
 
     if dist.exists():

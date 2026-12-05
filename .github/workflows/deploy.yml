@@ -31,6 +31,9 @@ jobs:
           cache: pip
 
       - name: build the site
+        env:
+          POSTHOG_PROJECT_TOKEN: ${{ vars.POSTHOG_PROJECT_TOKEN }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
         run: |
           pip install -r requirements.txt
           python build.py
