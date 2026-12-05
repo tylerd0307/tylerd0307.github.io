@@ -1,0 +1,28 @@
+# numbers from the roblox creator dashboard and ads manager, read dec 5, 2026 (RESUME-STATS.md).
+# left off on purpose: earnings (under $1) and the vote ratio.
+order: 4
+title: "Card Kata: a funnel experiment in a Roblox game"
+one_liner: "A Roblox card-battle game I built and launched solo, where funnel data drove three onboarding redesigns."
+role: "Sole builder · live with a paid shop"
+timeframe: "Sept 2026 – now"
+tags: [Funnels, Experiments, Game design]
+stack: [Roblox Studio, Luau, Claude Code]
+problem: "Card Kata is an elemental card-battle game on Roblox. Funnel tracking showed most new players never reached a real duel."
+what_i_did:
+  - "Built and launched it solo in Luau with Claude Code (589 scripts), and designed the full in-game economy."
+  - "Built custom analytics funnels and redesigned onboarding three times against them. The third version sends new players straight into a real duel against a tuned beginner opponent, with in-duel guidance."
+  - "Ran 4 ad campaigns ($182) with creative A/B tests, then put the winning creative on a Plays objective. Click rate doubled, from 2.7% to 5.5%."
+result: "The funnel fixes worked, but players weren't coming back: next-day return was about 0.8%, against a Roblox median of about 8.7%. So I stopped investing and moved to the next project."
+note: "Third-version funnel: 2,650 new players over 7 days, mostly from ads."
+stats:
+  - value: "15% → 44%"
+    label: "of new players winning their first real duel"
+  - value: "27% → 88%"
+    label: "of new players reaching a real duel"
+  - value: "$0.071 → $0.007"
+    label: "ad cost per play, from the creative tests plus the Plays objective"
+  - value: "12,400+"
+    label: "visits, 189 favorites, and a peak of 1,435 daily active users"
+links:
+  - label: "Play on Roblox"
+    url: https://www.roblox.com/games/94769954847685

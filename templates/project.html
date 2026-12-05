@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{# the standalone version of a case study: what a shared link opens, and what the home page
+   cards fall back to without javascript. the home page normally shows these in a panel. #}
+
+{% block title %}{{ project.title }} · {{ site.name }}{% endblock %}
+{% block description %}{{ project.one_liner }}{% endblock %}
+
+{% block main %}
+<div class="wrap case-page">
+  <a class="back-link t-small" href="/#work"><span class="arrow" aria-hidden="true">←</span> All case studies</a>
+  {% with h = 1 %}{% include "case_body.html" %}{% endwith %}
+  <nav class="case-next" aria-label="Next case study">
+    <a class="next-link" href="/work/{{ project.next.slug }}/">
+      <span class="t-small">Next case study</span>
+      <span class="t-heading">{{ project.next.title }} <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+  </nav>
+</div>
+{% endblock %}

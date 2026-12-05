@@ -1,0 +1,26 @@
+# site-wide content. every sentence here should be one tyler can defend in an interview.
+
+name: Tyler Nguyen
+url: https://tylerd0307.github.io
+role_line: Product & business analyst
+description: "Tyler Nguyen, business analyst and Oregon State CS grad. I write the spec, test it, and ship it. Case studies in requirements, QA, product analytics, and AI."
+
+# the top of the home page: name, tagline, one fact line
+tagline: "I write the spec, test it, and ship it."
+facts: "Business analyst at Evercast · Oregon State CS '26 · Beaverton, OR"
+
+contact:
+  heading: "Let's talk."
+  lede: "I'm looking for APM, product analyst, product ops, and business analyst roles. Based in Beaverton, Oregon, and open to relocation and remote work."
+  email: tylerdnguyen12@gmail.com
+
+links:
+  linkedin: https://www.linkedin.com/in/tyler-nguyen-1a702724b/
+  github: https://github.com/tylerd0307
+  repo: https://github.com/tylerd0307/tylerd0307.github.io
+
+analytics:
+  # paste your posthog project api key (starts with phc_) to turn analytics on.
+  # left empty, the site loads no analytics code at all.
+  posthog_key: ""
+  posthog_host: https://us.i.posthog.com

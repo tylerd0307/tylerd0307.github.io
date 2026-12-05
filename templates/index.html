@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block head %}
+  <script>
+    // intro gate: runs before the page paints. plays the intro once per session, never for
+    // reduced-motion users, and never when arriving at a #section link, unless it's a replay.
+    (function () {
+      var root = document.documentElement;
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var replay = location.hash === '#replay-intro';
+        var seen = sessionStorage.getItem('intro_seen');
+        if (!reduce && (replay || (!seen && !location.hash))) root.classList.add('intro');
+      } catch (e) {}
+      // safety net: if intro.js never starts, show the page anyway
+      setTimeout(function () {
+        if (!root.classList.contains('intro-running')) root.classList.remove('intro');
+      }, 4000);
+    })();
+  </script>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ asset('js/intro.js') }}" defer></script>
+  <script src="{{ asset('js/panel.js') }}" defer></script>
+{% endblock %}
+
+{% block main %}
+<section class="hero" aria-labelledby="hero-name">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="stamp" data-wf-stamp aria-hidden="true">Shipped ✓</span>
+      <h1 class="t-display hero-name" id="hero-name" data-wf-name{{ wf('text', 2, note='hero: name + one line') }}>{{ site.name }}</h1>
+      <p class="t-lede hero-tagline"{{ wf('text', 3) }}>{{ site.tagline }}</p>
+      <p class="t-small hero-facts"{{ wf('text', 4) }}>{{ site.facts }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work"{{ wf('box', 5) }}>See the work <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="/resume.pdf" target="_blank" rel="noopener" data-resume="hero"{{ wf('box', 6, note='link resume', at='below') }}>Resume <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <h2 class="t-title section-title" id="work-title"{{ wf('text', 7, note='TODO: case studies') }}>Case studies</h2>
+    <ol class="cards">
+      {% for p in projects %}
+      <li data-reveal style="--d: {{ '%.2f' | format(loop.index0 * 0.07) }}s">
+        <a class="card{% if loop.first %} card-featured{% endif %}" href="/work/{{ p.slug }}/" data-slug="{{ p.slug }}"{{ wf('box', 8 + loop.index0) }}>
+          <h3 class="t-heading card-title">{{ p.title }}</h3>
+          <p class="t-small card-tags">{{ p.tags | join(' · ') }}</p>
+          {% if p.stats %}
+          <p class="card-stat"><span class="t-number">{{ p.stats[0].value }}</span><span class="t-small">{{ p.stats[0].label }}</span></p>
+          {% endif %}
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap" data-reveal>
+    <h2 class="t-title" id="contact-title">{{ site.contact.heading }}</h2>
+    <p class="contact-lede">{{ site.contact.lede }}</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="/resume.pdf" target="_blank" rel="noopener" data-resume="contact">Download resume <span class="arrow" aria-hidden="true">↓</span></a>
+      <a class="btn btn-ghost" href="mailto:{{ site.contact.email }}">Email me <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="t-small contact-links">
+      <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+      <a href="{{ site.links.linkedin }}" target="_blank" rel="noopener" data-label="linkedin">LinkedIn ↗</a>
+      <a href="{{ site.links.github }}" target="_blank" rel="noopener" data-label="github">GitHub ↗</a>
+    </p>
+  </div>
+</section>
+{% endblock %}
+
+{% block after_main %}
+{# the slide-over panel the case studies open in (see static/js/panel.js) #}
+<dialog class="panel">
+  <div class="panel-inner">
+    <div class="panel-bar">
+      <span class="t-small panel-count" aria-live="polite"></span>
+      <button type="button" class="panel-btn" data-panel-prev aria-label="Previous case study"><span aria-hidden="true">←</span></button>
+      <button type="button" class="panel-btn" data-panel-next aria-label="Next case study"><span aria-hidden="true">→</span></button>
+      <button type="button" class="panel-btn" data-panel-close aria-label="Close" autofocus>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg>
+      </button>
+    </div>
+    <div class="panel-body"></div>
+  </div>
+</dialog>
+
+{# every write-up, ready to drop into the panel without loading another page #}
+{% for p in projects %}
+<template id="case-{{ p.slug }}">
+  {% with project = p, h = 2 %}{% include "case_body.html" %}{% endwith %}
+</template>
+{% endfor %}
+{% endblock %}

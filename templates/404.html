@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found · {{ site.name }}{% endblock %}
+
+{% block main %}
+<section class="wrap not-found">
+  <h1 class="t-title">This page isn't in the spec.</h1>
+  <p class="t-lede">The link may be old. Everything that ships is on the home page.</p>
+  <p><a class="btn btn-primary" href="/">Go to the home page <span class="arrow" aria-hidden="true">→</span></a></p>
+</section>
+{% endblock %}

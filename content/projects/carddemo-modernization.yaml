@@ -1,0 +1,22 @@
+order: 2
+title: "CardDemo modernization with an AI agent"
+one_liner: "Directed an AI coding agent through a COBOL-to-Python port, then checked its work against the source."
+role: "Solo · directed Claude Code"
+timeframe: "Sept 2026"
+tags: [AI agents, QA, Python]
+stack: [Claude Code, Python, COBOL]
+problem: "CardDemo is a legacy COBOL credit card program. An AI agent can port code like this fast, but its summary of what it did is only worth something if it's true."
+what_i_did:
+  - "Directed Claude Code through porting the COBOL program to Python."
+  - "Checked the agent's claims against the original source, and reran every test myself."
+  - "Documented each decision the agent made that no one had approved."
+stats:
+  - value: "1 error"
+    label: "in 48 agent claims I checked against the source"
+  - value: "68"
+    label: "tests rerun"
+  - value: "5"
+    label: "unapproved decisions documented"
+links:
+  - label: "Read the write-up"
+    url: https://github.com/tylerd0307/carddemo-ai-modernization/blob/main/CARDDEMO.md

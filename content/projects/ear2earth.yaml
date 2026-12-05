@@ -1,0 +1,23 @@
+order: 3
+title: "Ear2Earth environmental data platform"
+one_liner: "A live sensor data platform my team built for an outside research partner, adopted by an agricultural research company."
+role: "Full stack engineer · product owner · team of 4"
+timeframe: "Sept 2025 – Jun 2026"
+tags: [Requirements, QA, Full stack]
+stack: [MongoDB, Node.js, Express, Plotly.js, Tone.js, Playwright]
+problem: "The project started with 40 requirements. My team needed a spec we could actually build, test, and demo."
+what_i_did:
+  - "With three teammates, turned the requirements into one spec with Given/When/Then acceptance criteria and MoSCoW priorities, then tested teammates' work against it before merge."
+  - "Owned 4 of the 6 risks on the team risk register, and the onboarding walkthrough from user research through delivery."
+  - "Built the /date-range API endpoint and wrote Playwright tests."
+result: "Adopted by an agricultural research company, and demoed at the OSU Engineering Expo."
+stats:
+  - value: "40 → 10"
+    label: "requirements consolidated into one spec"
+  - value: "11"
+    label: "Playwright tests written"
+  - value: "200+"
+    label: "people at the Engineering Expo demo"
+links:
+  - label: "Live demo"
+    url: https://dev.ear2earth.com/

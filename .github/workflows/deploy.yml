@@ -1,0 +1,85 @@
+# build, test, audit, deploy.
+# every push and pull request runs the checks. only main deploys, and only if every check passes.
+
+name: build-test-deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: set up python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: build the site
+        run: |
+          pip install -r requirements.txt
+          python build.py
+
+      - name: set up node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: smoke tests (playwright)
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+
+      - name: check links (lychee)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # linkedin blocks link checkers; the site's own new pages don't exist online until this deploy finishes
+          args: >-
+            --no-progress
+            --root-dir "${{ github.workspace }}/dist"
+            --exclude "linkedin\.com"
+            --exclude "localhost"
+            --exclude "^https://tylerd0307\.github\.io/(work/|404\.html)"
+            "dist/**/*.html"
+          fail: true
+
+      - name: lighthouse audit
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+
+      - name: package the site for pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: deploy to github pages
+        id: deployment
+        uses: actions/deploy-pages@v4

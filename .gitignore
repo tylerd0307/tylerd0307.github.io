@@ -1,0 +1,9 @@
+# build output and local tooling
+dist/
+node_modules/
+.venv/
+__pycache__/
+test-results/
+playwright-report/
+lhci-report/
+.lighthouseci/

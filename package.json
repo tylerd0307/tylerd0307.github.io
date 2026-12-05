@@ -1,0 +1,12 @@
+{
+  "name": "tylerd0307-portfolio",
+  "private": true,
+  "description": "tests for the portfolio site (the site itself is built by build.py)",
+  "scripts": {
+    "build": "python build.py",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

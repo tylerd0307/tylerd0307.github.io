@@ -1,0 +1,52 @@
+{# one case study write-up. used in two places:
+   - the slide-over panel on the home page (h = 2, the page already has an h1)
+   - the standalone page at /work/<slug>/ (h = 1)
+   numbers live in "stats" and appear once. #}
+<article class="case">
+  <h{{ h }} class="t-title case-title" id="case-title-{{ project.slug }}">{{ project.title }}</h{{ h }}>
+  <p class="t-lede case-lede">{{ project.one_liner }}</p>
+  <p class="t-small case-meta">
+    {% if project.role %}{{ project.role }} · {% endif %}{{ project.timeframe }}{% if project.stack %} · {{ project.stack | join(', ') }}{% endif %}
+  </p>
+
+  {% if project.stats %}
+  <ul class="stats" aria-label="Key numbers">
+    {% for s in project.stats %}
+    <li><span class="t-number">{{ s.value }}</span><span class="t-small">{{ s.label }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <section class="case-sec">
+    <h{{ h + 1 }} class="t-heading">Problem</h{{ h + 1 }}>
+    <p>{{ project.problem }}</p>
+  </section>
+
+  <section class="case-sec">
+    <h{{ h + 1 }} class="t-heading">What I did</h{{ h + 1 }}>
+    <ul class="bullets">{% for item in project.what_i_did %}<li>{{ item }}</li>{% endfor %}</ul>
+  </section>
+
+  {% if project.decisions %}
+  <section class="case-sec">
+    <h{{ h + 1 }} class="t-heading">Decisions</h{{ h + 1 }}>
+    <ul class="bullets">{% for item in project.decisions %}<li>{{ item }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if project.result or project.note %}
+  <section class="case-sec">
+    <h{{ h + 1 }} class="t-heading">Result</h{{ h + 1 }}>
+    {% if project.result %}<p>{{ project.result }}</p>{% endif %}
+    {% if project.note %}<p class="t-small case-note">{{ project.note }}</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if project.links %}
+  <div class="case-links">
+    {% for link in project.links %}
+    <a class="btn btn-ghost" href="{{ link.url }}" target="_blank" rel="noopener" data-label="{{ project.slug }}: {{ link.label }}">{{ link.label }} <span class="arrow" aria-hidden="true">↗</span></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</article>

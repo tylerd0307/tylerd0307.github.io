@@ -1,0 +1,20 @@
+order: 5
+title: "Internship application tracker"
+one_liner: "A web app for tracking internship applications, tested by a faculty sponsor every two weeks."
+role: "Solo · CS 406"
+timeframe: "Mar – Jun 2026"
+tags: [User research, Product lifecycle, Web]
+stack: [JavaScript, HTML/CSS]
+problem: "I interviewed 4 students about how they keep track of internship applications and found 3 friction points worth building around."
+what_i_did:
+  - "Built the app around those 3 friction points."
+  - "Shipped a new version every two weeks for a faculty sponsor to test."
+  - "Added a 10-day follow-up reminder."
+stats:
+  - value: "3"
+    label: "friction points from 4 student interviews"
+links:
+  - label: "Live app"
+    url: https://tylerd0307.github.io/internship-tracker
+  - label: "GitHub"
+    url: https://github.com/tylerd0307/internship-tracker
