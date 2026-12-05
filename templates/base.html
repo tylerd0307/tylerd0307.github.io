@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="{{ asset('css/site.css') }}">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   {% block head %}{% endblock %}
-  {% if site.analytics.posthog_key %}
+  {% if site.analytics.posthog_project_token and site.analytics.posthog_host %}
   {% include "analytics.html" %}
   {% endif %}
   <script src="{{ asset('js/site.js') }}" defer></script>
@@ -51,7 +51,7 @@
       <p><a href="{{ site.links.repo }}" target="_blank" rel="noopener">How this site is built ↗</a></p>
       <p><a href="/#replay-intro" data-replay>Replay intro</a></p>
       <p class="privacy">
-        {% if site.analytics.posthog_key %}
+        {% if site.analytics.posthog_project_token and site.analytics.posthog_host %}
         Privacy: this site counts anonymous page views and clicks with PostHog. No ads, no personal data.
         {% else %}
         Privacy: no analytics or tracking cookies.

@@ -39,6 +39,10 @@
     }
     current = index;
     if (window.track) window.track('case_study_opened', { project: slug, via: 'panel' });
+    if (window.posthogLog) window.posthogLog('info', 'case study panel opened', {
+      project_slug: slug,
+      navigation_direction: direction > 0 ? 'next' : direction < 0 ? 'previous' : 'direct',
+    });
   }
 
   function open(index, push) {

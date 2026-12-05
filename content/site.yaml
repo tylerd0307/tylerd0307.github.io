@@ -19,8 +19,4 @@ links:
   github: https://github.com/tylerd0307
   repo: https://github.com/tylerd0307/tylerd0307.github.io
 
-analytics:
-  # paste your posthog project api key (starts with phc_) to turn analytics on.
-  # left empty, the site loads no analytics code at all.
-  posthog_key: ""
-  posthog_host: https://us.i.posthog.com
+analytics: {}

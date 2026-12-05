@@ -67,10 +67,10 @@
     <p class="contact-lede">{{ site.contact.lede }}</p>
     <div class="contact-actions">
       <a class="btn btn-primary" href="/resume.pdf" target="_blank" rel="noopener" data-resume="contact">Download resume <span class="arrow" aria-hidden="true">↓</span></a>
-      <a class="btn btn-ghost" href="mailto:{{ site.contact.email }}">Email me <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="mailto:{{ site.contact.email }}" data-contact-location="contact_action">Email me <span class="arrow" aria-hidden="true">→</span></a>
     </div>
     <p class="t-small contact-links">
-      <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+      <a href="mailto:{{ site.contact.email }}" data-contact-location="contact_address">{{ site.contact.email }}</a>
       <a href="{{ site.links.linkedin }}" target="_blank" rel="noopener" data-label="linkedin">LinkedIn ↗</a>
       <a href="{{ site.links.github }}" target="_blank" rel="noopener" data-label="github">GitHub ↗</a>
     </p>
