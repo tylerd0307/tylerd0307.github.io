@@ -13,8 +13,9 @@
 //
 // the real page is rendered underneath the whole time (css hides the parts marked data-wf),
 // so the last frame *is* the page and nothing jumps when the intro ends.
-// plays once per browser session, never with prefers-reduced-motion, and can be skipped:
-// the button, esc, or just trying to scroll. "replay intro" in the footer plays it again.
+// it only plays when someone asks for it ("watch the intro" in the footer), never with
+// prefers-reduced-motion, and any click, scroll, or key like esc skips it.
+// first-time visitors see the page right away: hiring managers don't wait for intros.
 
 (function () {
   const root = document.documentElement;
@@ -263,6 +264,7 @@
     const skip = function () { finish('skipped'); };
     const start_width = window.innerWidth;
 
+    window.addEventListener('pointerdown', skip, opts); // any click or tap skips
     window.addEventListener('wheel', skip, opts);       // trying to scroll = wants the page
     window.addEventListener('touchmove', skip, opts);
     window.addEventListener('keydown', function (e) {

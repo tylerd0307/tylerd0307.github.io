@@ -5,13 +5,31 @@ url: https://tylerd0307.github.io
 role_line: Product & business analyst
 description: "Tyler Nguyen, business analyst and Oregon State CS grad. I write the spec, test it, and ship it. Case studies in requirements, QA, product analytics, and AI."
 
-# the top of the home page: name, tagline, one fact line
+# the top of the home page. a hiring manager should get all of this in 10 seconds:
+# who i am, what roles i want, and my strongest outcomes with numbers.
 tagline: "I write the spec, test it, and ship it."
-facts: "Business analyst at Evercast · Oregon State CS '26 · Beaverton, OR"
+who: "Business analyst at Evercast, a real-time video collaboration platform for film and TV. Oregon State computer science, June 2026."
+roles: "APM, product analyst, product ops, and business analyst roles"
+location: "Beaverton, OR · open to relocation and remote"
+
+# strongest outcomes, straight from the resume. no number here that isn't on it.
+highlights:
+  - value: "27% → 88%"
+    label: "of new players reached a real duel after I redesigned onboarding three times"
+    source: "Card Kata, my Roblox game"
+  - value: "18 / 18"
+    label: "test cases passed on the fix for an intermittent sync bug I traced to its root cause"
+    source: "Evercast"
+  - value: "51"
+    label: "customer domains I tested single sign-on across, then wrote the onboarding runbook"
+    source: "Evercast"
+  - value: "~2,100"
+    label: "verified deals from an undocumented 20,000+ row export I cleaned on a hard deadline"
+    source: "Evercast"
 
 contact:
   heading: "Let's talk."
-  lede: "I'm looking for APM, product analyst, product ops, and business analyst roles. Based in Beaverton, Oregon, and open to relocation and remote work."
+  lede: "Email is the fastest way to reach me. My resume has everything on one page."
   email: tylerdnguyen12@gmail.com
 
 links:

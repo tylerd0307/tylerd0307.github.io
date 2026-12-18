@@ -1,6 +1,6 @@
 order: 5
 title: "Internship application tracker"
-one_liner: "A web app for tracking internship applications, tested by a faculty sponsor every two weeks."
+one_liner: "Shipped a live web app for tracking internship applications, built around 3 friction points from interviews with 4 students and tested by a faculty sponsor every two weeks."
 role: "Solo · CS 406"
 timeframe: "Mar – Jun 2026"
 tags: [User research, Product lifecycle, Web]
@@ -9,10 +9,10 @@ problem: "I interviewed 4 students about how they keep track of internship appli
 what_i_did:
   - "Built the app around those 3 friction points."
   - "Shipped a new version every two weeks for a faculty sponsor to test."
-  - "Added a 10-day follow-up reminder."
+  - "Added a reminder to follow up 10 days after applying."
 stats:
   - value: "3"
-    label: "friction points from 4 student interviews"
+    label: "friction points from 4 student interviews that the app is built around"
 links:
   - label: "Live app"
     url: https://tylerd0307.github.io/internship-tracker

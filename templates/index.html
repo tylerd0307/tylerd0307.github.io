@@ -2,15 +2,14 @@
 
 {% block head %}
   <script>
-    // intro gate: runs before the page paints. plays the intro once per session, never for
-    // reduced-motion users, and never when arriving at a #section link, unless it's a replay.
+    // intro gate: runs before the page paints. visitors see the page right away; the full
+    // 7-second intro only plays when someone asks for it ("watch the intro" in the footer),
+    // and never for reduced-motion users.
     (function () {
       var root = document.documentElement;
       try {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var replay = location.hash === '#replay-intro';
-        var seen = sessionStorage.getItem('intro_seen');
-        if (!reduce && (replay || (!seen && !location.hash))) root.classList.add('intro');
+        if (!reduce && location.hash === '#replay-intro') root.classList.add('intro');
       } catch (e) {}
       // safety net: if intro.js never starts, show the page anyway
       setTimeout(function () {
@@ -32,22 +31,34 @@
       <span class="stamp" data-wf-stamp aria-hidden="true">Shipped ✓</span>
       <h1 class="t-display hero-name" id="hero-name" data-wf-name{{ wf('text', 2, note='hero: name + one line') }}>{{ site.name }}</h1>
       <p class="t-lede hero-tagline"{{ wf('text', 3) }}>{{ site.tagline }}</p>
-      <p class="t-small hero-facts"{{ wf('text', 4) }}>{{ site.facts }}</p>
+      <p class="hero-who"{{ wf('text', 4) }}>{{ site.who }}</p>
+      <p class="hero-roles"{{ wf('text', 5) }}><strong>Looking for</strong> {{ site.roles }}. <span class="t-small">{{ site.location }}</span></p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#work"{{ wf('box', 5) }}>See the work <span class="arrow" aria-hidden="true">↓</span></a>
-        <a class="btn btn-ghost" href="/resume.pdf" target="_blank" rel="noopener" data-resume="hero"{{ wf('box', 6, note='link resume', at='below') }}>Resume <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="/resume.pdf" target="_blank" rel="noopener" data-resume="hero"{{ wf('box', 6, note='link resume', at='below') }}>Resume <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="{{ site.links.linkedin }}" target="_blank" rel="noopener" data-label="linkedin"{{ wf('box', 7) }}>LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="{{ site.links.github }}" target="_blank" rel="noopener" data-label="github"{{ wf('box', 8) }}>GitHub <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </div>
+
+    <ul class="highlights" aria-label="Strongest outcomes">
+      {% for h in site.highlights %}
+      <li{{ wf('box', 9 + loop.index0) }}>
+        <span class="t-number">{{ h.value }}</span>
+        <span class="hl-label">{{ h.label }}</span>
+        <span class="t-small">{{ h.source }}</span>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
 <section class="section section-work" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <h2 class="t-title section-title" id="work-title"{{ wf('text', 7, note='TODO: case studies') }}>Case studies</h2>
+    <h2 class="t-title section-title" id="work-title"{{ wf('text', 13, note='TODO: case studies') }}>Case studies</h2>
     <ol class="cards">
       {% for p in projects %}
       <li data-reveal style="--d: {{ '%.2f' | format(loop.index0 * 0.07) }}s">
-        <a class="card{% if loop.first %} card-featured{% endif %}" href="/work/{{ p.slug }}/" data-slug="{{ p.slug }}"{{ wf('box', 8 + loop.index0) }}>
+        <a class="card{% if loop.first %} card-featured{% endif %}" href="/work/{{ p.slug }}/" data-slug="{{ p.slug }}"{{ wf('box', 14 + loop.index0) }}>
           <h3 class="t-heading card-title">{{ p.title }}</h3>
           <p class="t-small card-tags">{{ p.tags | join(' · ') }}</p>
           {% if p.stats %}

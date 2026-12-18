@@ -129,7 +129,8 @@ a { color: inherit; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
 .wordmark { text-decoration: none; white-space: nowrap; }
 
-.site-nav { display: flex; gap: clamp(1.1rem, 3vw, 2rem); }
+.site-nav { display: flex; gap: clamp(.9rem, 3vw, 2rem); }
+@media (max-width: 479px) { .nav-work { display: none; } }   /* phones: keep resume, linkedin, github */
 .site-nav a {
   position: relative;
   font: 500 .9375rem/1 var(--sans);
@@ -147,14 +148,41 @@ a { color: inherit; }
 .site-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 
 /* ---------- hero ---------- */
+/* everything a hiring manager needs in 10 seconds sits here: who, which roles, links, best numbers */
 .hero {
-  padding-block: clamp(3.5rem, 12vh, 8rem) clamp(3rem, 9vh, 6rem);
+  padding-block: clamp(2.25rem, 7vh, 4.5rem) clamp(3rem, 8vh, 5rem);
   overflow-x: clip;   /* the stamp's scale-in animation must not widen the page on phones */
 }
 .hero-copy { position: relative; }
-.hero-tagline { margin-top: 1.4rem; }
-.hero-facts { margin-top: .9rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+.hero .t-display { font-size: clamp(3.2rem, 9vw, 6.75rem); }
+.hero-tagline { margin-top: 1rem; }
+.hero-who { max-width: 40rem; margin-top: 1.25rem; }
+.hero-roles { max-width: 40rem; margin-top: .5rem; }
+.hero-roles strong { font-weight: 600; }
+.hero-roles .t-small { display: block; margin-top: .15rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+
+/* the highlights strip: four outcomes, each saying what the number means and where it's from */
+.highlights {
+  list-style: none; padding: 0;
+  margin-top: clamp(2.25rem, 5vh, 3.25rem);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem;
+}
+.highlights li {
+  display: grid; gap: .45rem; align-content: start;
+  padding: 1.25rem 1.3rem 1.3rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+.highlights .t-number { font-size: clamp(1.9rem, 3vw, 2.4rem); }
+.hl-label { font-size: .9375rem; line-height: 1.45; }
+@media (max-width: 479px) {
+  .highlights { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .highlights li { padding: 1rem; }
+  .highlights .t-number { font-size: 1.6rem; }
+  .hl-label { font-size: .875rem; }
+}
 
 /* the "shipped" stamp: a graphic more than text, so it gets its own look */
 .stamp {
@@ -366,11 +394,11 @@ html.panel-open { overflow: hidden; }
 
 /* hero entrance on visits where the intro doesn't play */
 .js:not(.intro):not(.intro-running):not(.intro-done) [data-wf] {
-  animation: rise .9s var(--ease-out) backwards;
-  animation-delay: calc(var(--i, 0) * 60ms);
+  animation: rise .55s var(--ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 9) * 35ms);   /* the whole entrance finishes in under a second */
 }
 .js:not(.intro):not(.intro-running):not(.intro-done) .stamp {
-  animation: stamp-in .55s var(--ease-spring) .8s backwards;
+  animation: stamp-in .45s var(--ease-spring) .4s backwards;
 }
 
 /* page-to-page cross-fade (chrome, edge, safari 18+; other browsers just navigate) */

@@ -37,9 +37,10 @@
     <div class="wrap header-inner">
       <a class="wordmark t-heading" href="/"{{ wf('text', 0) }}>{{ site.name }}</a>
       <nav class="site-nav" aria-label="Main"{{ wf('text', 1) }}>
-        <a href="/#work">Work</a>
+        <a class="nav-work" href="/#work">Work</a>
         <a href="/resume.pdf" target="_blank" rel="noopener" data-resume="header">Resume</a>
-        <a href="/#contact">Contact</a>
+        <a href="{{ site.links.linkedin }}" target="_blank" rel="noopener" data-label="linkedin">LinkedIn</a>
+        <a href="{{ site.links.github }}" target="_blank" rel="noopener" data-label="github">GitHub</a>
       </nav>
     </div>
   </header>
@@ -54,7 +55,7 @@
     <div class="wrap footer-inner t-small">
       <p>© {{ year }} {{ site.name }}</p>
       <p><a href="{{ site.links.repo }}" target="_blank" rel="noopener">How this site is built ↗</a></p>
-      <p><a href="/#replay-intro" data-replay>Replay intro</a></p>
+      <p><a href="/#replay-intro" data-replay>Watch the intro (7 sec)</a></p>
       <p class="privacy">
         {% if site.analytics.posthog_key %}
         Privacy: this site counts anonymous page views and clicks with PostHog. No ads, no personal data.

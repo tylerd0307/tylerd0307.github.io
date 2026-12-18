@@ -1,21 +1,20 @@
-# the card shows the title, the first stat, and the tags.
-# the write-up shows everything. numbers live in stats and appear once.
+# every write-up leads with the outcome, then how. the card shows the first stat.
+# numbers live in stats and appear once. explain any jargon in plain words.
 order: 1
-title: "Support assistant with retrieval and evals"
-one_liner: "A help-center assistant that answers only from its articles, plus an eval that checks whether it does."
+title: "AI support assistant that only answers from help articles"
+one_liner: "Every answer stayed backed by the help articles, 12 out of 12, and my evaluation found the weak spot: reworded questions dropped how often it found the right article from 8 of 8 to 8 of 12."
 role: "Built with AI coding assistance"
 timeframe: "Nov 2026"
-tags: [AI, Evals, Python]
+tags: [AI, Evaluation, Python]
 stack: [Python, Anthropic API]
-problem: "A support assistant is only useful if its answers come from the help articles. I wanted to measure that, not eyeball a few chats."
+problem: "A support assistant is only useful if its answers come from the company's help articles, not from the AI's guesses. I wanted to measure that instead of eyeballing a few chats."
 what_i_did:
-  - "Built, with AI coding assistance, a Python assistant on the Anthropic API that answers only from a set of help articles."
-  - "Wrote an eval that scores every answer on retrieval, accuracy, groundedness, latency, and cost, then reworded the questions to see whether retrieval held up."
-  - "Caught a flaw in my own groundedness scoring and fixed it."
-result: "Retrieval slipped on reworded questions, but every answer still stayed grounded in the articles."
+  - "Built the assistant in Python on the Anthropic API, with AI coding assistance, so it answers only from a set of help articles."
+  - "Wrote an evaluation that scores every answer on five things: finding the right article, accuracy, staying backed by the articles, speed, and cost."
+  - "Reworded the test questions to see whether it still found the right article, and caught and fixed a flaw in my own scoring."
 stats:
-  - value: "12/12"
-    label: "answers grounded in the help articles, even on reworded questions"
+  - value: "12 / 12"
+    label: "answers backed by the help articles instead of made up, even on reworded questions"
   - value: "8/8 → 8/12"
-    label: "retrieval, original vs. reworded questions"
+    label: "times it found the right article: original wording vs. reworded"
 links: []           # todo(tyler): add the repo link if it's public

@@ -1,7 +1,7 @@
 {# one case study write-up. used in two places:
    - the slide-over panel on the home page (h = 2, the page already has an h1)
    - the standalone page at /work/<slug>/ (h = 1)
-   numbers live in "stats" and appear once. #}
+   order: the outcome first (one_liner + numbers), then how, then the context. #}
 <article class="case">
   <h{{ h }} class="t-title case-title" id="case-title-{{ project.slug }}">{{ project.title }}</h{{ h }}>
   <p class="t-lede case-lede">{{ project.one_liner }}</p>
@@ -18,12 +18,7 @@
   {% endif %}
 
   <section class="case-sec">
-    <h{{ h + 1 }} class="t-heading">Problem</h{{ h + 1 }}>
-    <p>{{ project.problem }}</p>
-  </section>
-
-  <section class="case-sec">
-    <h{{ h + 1 }} class="t-heading">What I did</h{{ h + 1 }}>
+    <h{{ h + 1 }} class="t-heading">How I did it</h{{ h + 1 }}>
     <ul class="bullets">{% for item in project.what_i_did %}<li>{{ item }}</li>{% endfor %}</ul>
   </section>
 
@@ -34,9 +29,14 @@
   </section>
   {% endif %}
 
+  <section class="case-sec">
+    <h{{ h + 1 }} class="t-heading">Context</h{{ h + 1 }}>
+    <p>{{ project.problem }}</p>
+  </section>
+
   {% if project.result or project.note %}
   <section class="case-sec">
-    <h{{ h + 1 }} class="t-heading">Result</h{{ h + 1 }}>
+    <h{{ h + 1 }} class="t-heading">What happened next</h{{ h + 1 }}>
     {% if project.result %}<p>{{ project.result }}</p>{% endif %}
     {% if project.note %}<p class="t-small case-note">{{ project.note }}</p>{% endif %}
   </section>

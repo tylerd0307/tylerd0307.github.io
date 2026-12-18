@@ -1,28 +1,29 @@
 # numbers from the roblox creator dashboard and ads manager, read dec 5, 2026 (RESUME-STATS.md).
 # left off on purpose: earnings (under $1) and the vote ratio.
+# 27% → 88% is in the highlights strip at the top of the page, so the card leads with first-duel wins.
 order: 4
-title: "Card Kata: a funnel experiment in a Roblox game"
-one_liner: "A Roblox card-battle game I built and launched solo, where funnel data drove three onboarding redesigns."
+title: "Card Kata: fixing onboarding in a Roblox game"
+one_liner: "Over three onboarding redesigns, new players reaching a real duel went from 27% to 88% and first-duel wins from 15% to 44%. Ad tests cut the cost per play 10x."
 role: "Sole builder · live with a paid shop"
 timeframe: "Sept 2026 – now"
 tags: [Funnels, Experiments, Game design]
 stack: [Roblox Studio, Luau, Claude Code]
-problem: "Card Kata is an elemental card-battle game on Roblox. Funnel tracking showed most new players never reached a real duel."
+problem: "Card Kata is a card-battle game I built on Roblox. Tracking showed most new players quit before they ever reached a real duel (a match that counts, not practice)."
 what_i_did:
-  - "Built and launched it solo in Luau with Claude Code (589 scripts), and designed the full in-game economy."
-  - "Built custom analytics funnels and redesigned onboarding three times against them. The third version sends new players straight into a real duel against a tuned beginner opponent, with in-duel guidance."
-  - "Ran 4 ad campaigns ($182) with creative A/B tests, then put the winning creative on a Plays objective. Click rate doubled, from 2.7% to 5.5%."
-result: "The funnel fixes worked, but players weren't coming back: next-day return was about 0.8%, against a Roblox median of about 8.7%. So I stopped investing and moved to the next project."
-note: "Third-version funnel: 2,650 new players over 7 days, mostly from ads."
+  - "Built and launched it solo in Luau with Claude Code (589 scripts), and designed the whole in-game economy: every price, reward, and progression rate."
+  - "Built analytics funnels that track each step from joining to winning a first real duel, then redesigned onboarding three times based on where players dropped off. Version 3 sends new players straight into a real duel against a beginner-tuned opponent, with tips during the duel."
+  - "Ran 4 ad campaigns ($182 total) with A/B tests on the ad images. Click rate doubled, from 2.7% to 5.5%."
+result: "The onboarding fixes worked, but players weren't coming back: about 0.8% returned the next day, against a Roblox median of about 8.7%. So I stopped investing and moved to the next project."
+note: "Version 3 numbers: 2,650 new players over 7 days, mostly from ads."
 stats:
   - value: "15% → 44%"
-    label: "of new players winning their first real duel"
+    label: "of new players won their first real duel"
   - value: "27% → 88%"
-    label: "of new players reaching a real duel"
+    label: "of new players reached a real duel"
   - value: "$0.071 → $0.007"
-    label: "ad cost per play, from the creative tests plus the Plays objective"
+    label: "ad cost per play: 10x lower after the ad image tests and a switch to a campaign optimized for plays"
   - value: "12,400+"
-    label: "visits, 189 favorites, and a peak of 1,435 daily active users"
+    label: "visits, 189 favorites, and a peak of 1,435 players in one day"
 links:
   - label: "Play on Roblox"
     url: https://www.roblox.com/games/94769954847685

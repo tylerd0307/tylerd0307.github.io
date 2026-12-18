@@ -36,26 +36,48 @@ test('layout renders', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('intro plays and can be skipped', async ({ page }) => {
+test('first visit shows the page right away, with the 10-second essentials', async ({ page }) => {
   const errors = watch_errors(page);
   await page.goto('/');
+  await expect(page.locator('.wf-paper, .wf-layer')).toHaveCount(0);  // no intro unless asked for
+  await expect(page.locator('h1')).toHaveCSS('opacity', '1', { timeout: 1000 });
+  // who, which roles, the links, and the strongest numbers are all on the first screen
+  for (const selector of ['.hero-who', '.hero-roles', '.highlights li']) {
+    await expect(page.locator(selector).first()).toBeInViewport();
+  }
+  for (const name of ['Resume', 'LinkedIn', 'GitHub']) {
+    await expect(page.locator('.site-header').getByRole('link', { name })).toBeVisible();
+  }
+  expect(errors).toEqual([]);
+});
+
+test('intro plays on request and can be skipped', async ({ page }) => {
+  const errors = watch_errors(page);
+  await page.goto('/#replay-intro');
   await expect(page.locator('.wf-layer')).toBeAttached();
   await page.getByRole('button', { name: 'Skip intro' }).click();
   await expect(page.locator('.wf-layer, .wf-paper')).toHaveCount(0);
   await expect(page.locator('html')).not.toHaveClass(/intro-running/);
   await expect(page.locator('h1')).toHaveCSS('opacity', '1');
-  expect(await page.evaluate(() => sessionStorage.getItem('intro_seen'))).toBe('1');
 
-  // plays once per session: a reload goes straight to the page
+  // the request is cleared, so a reload goes straight to the page
   await page.reload();
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.locator('.wf-paper')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
+test('clicking anywhere skips the intro', async ({ page }) => {
+  await page.goto('/#replay-intro');
+  await expect(page.locator('.wf-layer')).toBeAttached();
+  await page.mouse.click(700, 300);
+  await expect(page.locator('html')).toHaveClass(/intro-done/);
+  await expect(page.locator('h1')).toHaveCSS('opacity', '1');
+});
+
 test('intro finishes on its own and leaves the real page', async ({ page }) => {
   const errors = watch_errors(page);
-  await page.goto('/');
+  await page.goto('/#replay-intro');
   await expect(page.locator('.wf-layer')).toBeAttached();
   await expect(page.locator('html')).toHaveClass(/intro-done/, { timeout: 12000 });
   await expect(page.locator('.wf-paper, .wf-layer, .wf-scan, .wf-check, .wf-skip, .wf-letter')).toHaveCount(0);
@@ -67,7 +89,7 @@ test('intro finishes on its own and leaves the real page', async ({ page }) => {
 test('intro can be replayed from the footer', async ({ page }) => {
   await skip_intro(page);
   await page.goto('/');
-  await page.getByRole('link', { name: 'Replay intro' }).click();
+  await page.getByRole('link', { name: /Watch the intro/ }).click();
   await expect(page.locator('.wf-skip')).toBeVisible();
   await expect(page).toHaveURL(/\/$/);  // the #replay-intro is cleared, so a refresh won't replay it
   await page.getByRole('button', { name: 'Skip intro' }).click();
@@ -77,7 +99,7 @@ test('intro can be replayed from the footer', async ({ page }) => {
 test('no intro with reduced motion', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
-  await page.goto('/');
+  await page.goto('/#replay-intro');  // even when asked for
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.locator('.wf-paper, .wf-layer')).toHaveCount(0);
   await context.close();

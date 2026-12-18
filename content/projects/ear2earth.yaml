@@ -1,23 +1,22 @@
 order: 3
-title: "Ear2Earth environmental data platform"
-one_liner: "A live sensor data platform my team built for an outside research partner, adopted by an agricultural research company."
+title: "Ear2Earth: a live environmental sensor data platform"
+one_liner: "An agricultural research company adopted the platform my team shipped, after we cut 40 requirements down to a 10-item spec where every item had pass/fail acceptance criteria."
 role: "Full stack engineer · product owner · team of 4"
 timeframe: "Sept 2025 – Jun 2026"
 tags: [Requirements, QA, Full stack]
 stack: [MongoDB, Node.js, Express, Plotly.js, Tone.js, Playwright]
-problem: "The project started with 40 requirements. My team needed a spec we could actually build, test, and demo."
+problem: "We built the platform in Agile sprints for an outside research partner. It started with 40 requirements, and my team needed a spec we could actually build, test, and demo."
 what_i_did:
-  - "With three teammates, turned the requirements into one spec with Given/When/Then acceptance criteria and MoSCoW priorities, then tested teammates' work against it before merge."
-  - "Owned 4 of the 6 risks on the team risk register, and the onboarding walkthrough from user research through delivery."
-  - "Built the /date-range API endpoint and wrote Playwright tests."
-result: "Adopted by an agricultural research company, and demoed at the OSU Engineering Expo."
+  - "With three teammates, rewrote the requirements as one spec: each item got pass/fail acceptance criteria (Given/When/Then) and a must/should/could priority (MoSCoW). I tested teammates' work against it before it merged."
+  - "Owned 4 of the project's 6 risks, and the onboarding walkthrough from user research through delivery."
+  - "Built the /date-range API endpoint and wrote automated browser tests in Playwright."
 stats:
   - value: "40 → 10"
-    label: "requirements consolidated into one spec"
+    label: "requirements cut down to one spec the team could build and test"
   - value: "11"
-    label: "Playwright tests written"
+    label: "automated browser tests I wrote"
   - value: "200+"
-    label: "people at the Engineering Expo demo"
+    label: "people at our OSU Engineering Expo demo"
 links:
   - label: "Live demo"
     url: https://dev.ear2earth.com/
