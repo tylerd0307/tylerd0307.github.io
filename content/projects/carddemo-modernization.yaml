@@ -5,9 +5,9 @@ role: "Solo · directed Claude Code"
 timeframe: "Sept 2026"
 tags: [AI agents, QA, Python]
 stack: [Claude Code, Python, COBOL]
-problem: "CardDemo is a legacy credit card program written in COBOL. An AI agent can port code like this to Python fast, but its report of what it did is only worth something if it's true."
+problem: "CardDemo is AWS's open-source credit card application, written in COBOL. An AI agent can port code like this to Python fast, but its report of what it did is only worth something if it's true."
 what_i_did:
-  - "Directed Claude Code, an AI coding agent, through porting CardDemo from COBOL to Python."
+  - "Directed Claude Code, an AI coding agent, through porting one CardDemo program, CBSTM03B (the file-access layer for its statement job), from COBOL to Python."
   - "Checked the agent's claims about its own work against the original source code, and reran every test myself."
   - "Documented each decision the agent made that no one had approved."
 stats:

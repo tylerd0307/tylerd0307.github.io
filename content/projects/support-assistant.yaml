@@ -17,4 +17,6 @@ stats:
     label: "answers backed by the help articles instead of made up, even on reworded questions"
   - value: "8/8 → 8/12"
     label: "times it found the right article: original wording vs. reworded"
-links: []           # todo(tyler): add the repo link if it's public
+links:
+  - label: "See the code"
+    url: https://github.com/tylerd0307/support-rag-eval
