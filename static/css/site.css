@@ -218,6 +218,7 @@ a { color: inherit; }
   .cards > li:first-child { grid-column: span 2; }
 }
 .cards > li { display: flex; }
+.also-line { margin-top: 1.5rem; }
 
 .card {
   position: relative;
