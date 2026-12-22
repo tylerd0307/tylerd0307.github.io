@@ -1,18 +1,18 @@
 order: 5
 title: "Internship application tracker"
-one_liner: "Shipped a live web app for tracking internship applications, built around 3 friction points from interviews with 4 students and tested by a faculty sponsor every two weeks."
+one_liner: "I interviewed 4 students and found they didn't need another place to store applications. They needed a reason to come back, so I built the tracker around a 10-day follow-up reminder."
 role: "Solo · CS 406"
 timeframe: "Mar – Jun 2026"
 tags: [User research, Product lifecycle, Web]
 stack: [JavaScript, HTML/CSS]
-problem: "I interviewed 4 students about how they keep track of internship applications and found 3 friction points worth building around."
+problem: "I started by interviewing 4 students about how they keep track of internship applications, and let what they said decide what to build."
 what_i_did:
-  - "Built the app around those 3 friction points."
+  - "Interviewed 4 students before deciding what the app should do."
+  - "Made follow-ups the core of the app: it flags any application that has gone more than 10 days without contact."
   - "Shipped a new version every two weeks for a faculty sponsor to test."
-  - "Added a reminder to follow up 10 days after applying."
 stats:
-  - value: "3"
-    label: "friction points from 4 student interviews that the app is built around"
+  - value: "10-day"
+    label: "follow-up reminder the app is built around, based on 4 student interviews"
 links:
   - label: "Live app"
     url: https://tylerd0307.github.io/internship-tracker
