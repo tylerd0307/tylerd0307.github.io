@@ -27,6 +27,11 @@ highlights:
     label: "verified deals from an undocumented 20,000+ row export I cleaned on a hard deadline"
     source: "Evercast"
 
+# shown as one line under the case study cards
+also:
+  label: "FreePrints Photobooks: first-time purchase teardown (PDF)"
+  url: https://github.com/tylerd0307/tylerd0307.github.io/blob/main/public/freeprints-teardown.pdf
+
 contact:
   heading: "Let's talk."
   lede: "Email is the fastest way to reach me. My resume has everything on one page."
