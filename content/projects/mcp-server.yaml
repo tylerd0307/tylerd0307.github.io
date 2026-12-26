@@ -1,0 +1,21 @@
+# every claim here is from tyler's brief, dec 2026.
+# say "directed" or "with Claude as a coding partner", never "coded alone" or "sole developer".
+# the server's code is in a private repo: never link it. don't name the companies whose job descriptions he used.
+order: 2
+title: "A live MCP server that answers questions about my background"
+one_liner: "AI agents can now look up my background on a live server. When an agent compared my profile with three real job descriptions, it stated nothing false, and I filled the gaps it exposed."
+role: "Directed the build, with Claude as a coding partner"
+timeframe: "Dec 2026"
+tags: [AI agents, Testing, Python]
+stack: [Python, MCP SDK, Railway]
+problem: "Recruiters and hiring managers are starting to use AI agents, and an agent can only judge me on what it can read. MCP (Model Context Protocol) is an open standard for connecting AI agents to outside tools and data, so a server like this is something an agent can read directly."
+what_i_did:
+  - "Directed the build of a read-only Python server on the official MCP SDK, with Claude as a coding partner: six tools, a landing page, and a rate limiter, deployed on Railway."
+  - "Tested it by having an AI agent compare my profile with real job descriptions. It exposed gaps, like nine months of internship work covered by one line, and I filled them."
+result: "Live testing caught a failure a hiring manager could hit too: I pasted the page address instead of the agent address, and it failed to connect. Now either address works."
+stats:
+  - value: "0"
+    label: "false statements when an AI agent compared my profile with 3 real job descriptions"
+links:
+  - label: "Try it live"
+    url: https://tyler-mcp-server-production.up.railway.app

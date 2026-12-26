@@ -36,6 +36,26 @@ test('layout renders', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('experience shows one Evercast entry, with internship work dated before the promotion', async ({ page }) => {
+  await skip_intro(page);
+  await page.goto('/');
+  const evercast = page.locator('#experience .job', { hasText: 'Evercast' });
+  await expect(evercast).toHaveCount(1);
+  await expect(evercast).toContainText('Marketing Intern (part-time, Jan to Oct 2026), promoted to Business Analyst, Marketing & QA (Oct 2026 to Present)');
+  const internship = evercast.locator('.job-period', { hasText: 'Jan to Oct 2026' });
+  await expect(internship).toContainText('51 customer domains');
+  await expect(internship).toContainText('2,100 verified deals');
+});
+
+test('no em dashes on any page', async ({ page }) => {
+  await skip_intro(page);
+  const cards = await card_links(page);
+  for (const url of ['/', ...cards.map((card) => card.href), '/404.html']) {
+    await page.goto(url);
+    expect((await page.content()).includes('\u2014'), url).toBe(false);
+  }
+});
+
 test('first visit shows the page right away, with the 10-second essentials', async ({ page }) => {
   const errors = watch_errors(page);
   await page.goto('/');

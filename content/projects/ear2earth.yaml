@@ -1,4 +1,4 @@
-order: 3
+order: 4
 title: "Ear2Earth: a live environmental sensor data platform"
 one_liner: "An agricultural research company adopted the platform my team shipped, after we cut 40 requirements down to a 10-item spec where every item had pass/fail acceptance criteria."
 role: "Full stack engineer · product owner · team of 4"
@@ -8,13 +8,13 @@ stack: [MongoDB, Node.js, Express, Plotly.js, Tone.js, Playwright]
 problem: "We built the platform in Agile sprints for an outside research partner. It started with 40 requirements, and my team needed a spec we could actually build, test, and demo."
 what_i_did:
   - "With three teammates, rewrote the requirements as one spec: each item got pass/fail acceptance criteria (Given/When/Then) and a must/should/could priority (MoSCoW). I tested teammates' work against it before it merged."
-  - "Owned 4 of the project's 6 risks, and the onboarding walkthrough from user research through delivery."
-  - "Built the /date-range API endpoint and wrote automated browser tests in Playwright."
+  - "Built the /date-range API endpoint, and owned 4 of the project's 6 risks and the onboarding walkthrough from user research through delivery."
+  - "Wrote and directed a Node.js load testing script that simulates up to 60 concurrent users against the platform's REST API and reports response times (p50/p95), failures, and throughput."
 stats:
   - value: "40 → 10"
     label: "requirements cut down to one spec the team could build and test"
   - value: "11"
-    label: "automated browser tests I wrote"
+    label: "Playwright browser tests, written with AI help and validated by me"
   - value: "200+"
     label: "people at our OSU Engineering Expo demo"
 links:

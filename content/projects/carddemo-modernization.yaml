@@ -1,4 +1,4 @@
-order: 2
+order: 3
 title: "Auditing an AI agent's code migration"
 one_liner: "Found 1 error in 48 claims an AI coding agent made about its own work, reran all 68 tests myself, and documented 5 decisions it made that no one approved."
 role: "Solo · directed Claude Code"

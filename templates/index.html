@@ -73,6 +73,34 @@
   </div>
 </section>
 
+{% if site.experience %}
+<section class="section section-experience" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <h2 class="t-title section-title" id="experience-title" data-reveal>Experience</h2>
+    {% for job in site.experience %}
+    <article class="job" data-reveal>
+      <div class="job-head">
+        <h3 class="t-heading">{{ job.company }}</h3>
+        <p class="t-small">{{ job.about }}</p>
+        <p class="job-title">{{ job.title }}</p>
+        <p class="t-small">{{ job.note }}</p>
+      </div>
+      <div class="job-periods">
+        {% for period in job.periods %}
+        <section class="job-period">
+          <h4 class="job-role">{{ period.role }} <span class="t-small">{{ period.dates }}</span></h4>
+          <ul class="bullets">
+            {% for item in period.bullets %}<li><strong>{{ item.lead }}</strong> {{ item.text }}</li>{% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="section section-contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap" data-reveal>
     <h2 class="t-title" id="contact-title">{{ site.contact.heading }}</h2>

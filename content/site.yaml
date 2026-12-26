@@ -8,7 +8,7 @@ description: "Tyler Nguyen, business analyst and Oregon State CS grad. I write t
 # the top of the home page. a hiring manager should get all of this in 10 seconds:
 # who i am, what roles i want, and my strongest outcomes with numbers.
 tagline: "I write the spec, test it, and ship it."
-who: "Business analyst at Evercast, a real-time video collaboration platform for film and TV. Oregon State computer science, June 2026."
+who: "Business Analyst, Marketing & QA at Evercast (promoted from marketing intern), a real-time video collaboration platform for film and TV. Oregon State computer science, June 2026."
 roles: "APM, product analyst, product ops, and business analyst roles"
 location: "Beaverton, OR · open to relocation and remote"
 
@@ -22,10 +22,39 @@ highlights:
     source: "Evercast"
   - value: "51"
     label: "customer domains I tested single sign-on across, then wrote the onboarding runbook"
-    source: "Evercast"
+    source: "Evercast, marketing internship"
   - value: "~2,100"
     label: "verified deals from an undocumented 20,000+ row export I cleaned on a hard deadline"
-    source: "Evercast"
+    source: "Evercast, marketing internship"
+
+# one entry per employer. evercast rules:
+# - internship work (sso, the deal cleanup) is never dated after oct 2026
+# - work since the promotion stays at resume-line level: no case studies, no screenshots
+# - never publish customer, client, or production names, ticket ids, hostnames, or security details
+# - the pipeline is "built with claude as a coding partner", never "coded alone"
+# - i extend the team's existing test suite; my qa lead reviews and merges my work
+experience:
+  - company: "Evercast"
+    about: "Real-time video collaboration SaaS for film and TV"
+    title: "Marketing Intern (part-time, Jan to Oct 2026), promoted to Business Analyst, Marketing & QA (Oct 2026 to Present)."
+    note: "Split role: QA with engineering in the mornings, marketing and sales support in the afternoons."
+    periods:
+      - role: "Business Analyst, Marketing & QA"
+        dates: "Oct 2026 to Present"
+        bullets:
+          - lead: "AI lead pipeline (CEO-sponsored, Dec 2026)."
+            text: "Mapped the weekly Production Weekly lead workflow, then built a Python pipeline with Claude as a coding partner. It parses and filters the weekly PDF, finds emails through Hunter.io's API, flags unverified emails for human review, and checks every contact against past outreach so nobody is emailed twice. I tested it against my own manual work as an answer key. First live week: weekly time went from 5 to 7 hours to about 3.5 to 4, it produced 39 CRM leads, and it caught 7 repeat contacts."
+          - lead: "QA test automation."
+            text: "With my QA lead, reviving the team's TypeScript/Playwright end-to-end regression suite through GitLab merge requests and code review. I found the recording test would pass on broken video and added checks that playback advances and decodes real frames."
+          - lead: "Feature and release testing."
+            text: "Testing every new feature and release across desktop, iOS, and web, and writing the Jira tickets and user stories developers build from."
+      - role: "Marketing Intern"
+        dates: "Part-time, Jan to Oct 2026"
+        bullets:
+          - lead: "Single sign-on testing."
+            text: "Tested SSO across 51 customer domains for the operations and security director, then wrote an onboarding runbook that ends with five open questions, each with a best guess."
+          - lead: "Deal data cleanup."
+            text: "Cleaned a 20,000+ row deal export for an industry award submission. I wrote matching rules first, used AI for the first pass, checked it against HubSpot, and fixed its two failure types, ending with about 2,100 verified deals."
 
 # shown as one line under the case study cards
 also:

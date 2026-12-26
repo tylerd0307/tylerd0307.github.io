@@ -8,7 +8,7 @@ My portfolio: **[tylerd0307.github.io](https://tylerd0307.github.io)**. I'm a bu
 
 | Piece | What it does |
 |---|---|
-| **Content as data** | Each case study is one YAML file in `content/projects/`. The name, tagline, and contact details are in `content/site.yaml`. Adding a project means adding one file. |
+| **Content as data** | Each case study is one YAML file in `content/projects/`. The name, tagline, highlights, experience, and contact details are in `content/site.yaml`. Adding a project means adding one file. |
 | **Python build** (`build.py`) | Reads the YAML and renders it through Jinja templates (`templates/`) into plain HTML in `dist/`. The build enforces the template: it fails if a case study is missing a field or has more than 3 "what I did" bullets. |
 | **One type system** (`static/css/site.css`) | Two typefaces and eight text styles, defined once. The serif only appears at large sizes; green is used only for key numbers. |
 | **Case study panel** (`static/js/panel.js`) | Cards open the write-up in a panel that slides over the home page, with arrows to flip between projects. Each case study also has its own page at `/work/<name>/`, for sharing and for browsers without JavaScript. |
